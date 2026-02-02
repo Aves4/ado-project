@@ -1,1 +1,2 @@
 This is new file with name file2
+One more line added 
