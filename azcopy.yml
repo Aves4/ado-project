@@ -5,7 +5,7 @@ stages:
   - job: job1
     displayName: mission to storage
     steps:
-      - task: azurefilecopy@6
+      - task: AzureFileCopy@6
         displayName: 'check'
         inputs:
           azureSubscription: 'connection-2'
