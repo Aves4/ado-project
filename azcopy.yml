@@ -1,15 +1,33 @@
+# stages:
+# - stage: stage1
+#   displayName: store files to storage
+#   jobs:
+#   - job: job1
+#     displayName: mission to storage
+#     steps:
+#     - task: AzureFileCopy@6
+#       displayName: 'check'
+#       inputs:
+#         azureSubscription: 'connection-2'
+#         SourcePath: 'fileA'
+#         Destination: 'AzureBlob'
+#         storage: 'avado'
+#         ContainerName: 'file-a'
+
+
 stages:
-- stage: stage1
-  displayName: store files to storage
+- stage: CopyToDevEnv
+  displayName: Copy file to Dev Environment
   jobs:
-  - job: job1
-    displayName: mission to storage
+  - job: AzureBlobCopyJob
+    displayName: Copy file to Azure Blob Storage
     steps:
-      - task: AzureFileCopy@6
-        displayName: 'check'
-        inputs:
-          azureSubscription: 'connection-2'
-          SourcePath: 'fileA'
-          Destination: 'AzureBlob'
-          storage: 'avado'
-          ContainerName: 'file-a'
+
+    - task: AzureFileCopy@6
+      displayName: Upload fileA to Azure Blob Storage
+      inputs:
+        SourcePath: 'fileA'
+        azureSubscription: 'connection-2'
+        Destination: 'AzureBlob'
+        storage: 'avado'
+        ContainerName: 'file-a'
