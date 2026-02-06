@@ -15,9 +15,9 @@ stages:
       displayName: Upload fileA to Azure Blob Storage
       inputs:
         # SourcePath: 'fileA'
-        SourcePath: '$(Build.SourcesDirectory)'
+        SourcePath: 'fileA'
         azureSubscription: 'connection-2'
         Destination: 'AzureBlob'
         storage: 'avado'
         ContainerName: 'file-a'
-        AdditionalArguments: '--include-path fileA'
+        
