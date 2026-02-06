@@ -26,8 +26,10 @@ stages:
     - task: AzureFileCopy@6
       displayName: Upload fileA to Azure Blob Storage
       inputs:
-        SourcePath: 'fileA'
+        # SourcePath: 'fileA'
+        SourcePath: '$(Build.SourcesDirectory)'
         azureSubscription: 'connection-2'
         Destination: 'AzureBlob'
         storage: 'avado'
         ContainerName: 'file-a'
+        AdditionalArguments: '--include-path fileA'
