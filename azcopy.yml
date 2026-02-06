@@ -1,10 +1,10 @@
 stages:
-- stage:stage1
-  displayName: 'store files to storage'
-    jobs:
-    - job: job1
-      displayName: 'mission to storage'
-      steps:
+- stage: stage1
+  displayName: store files to storage
+  jobs:
+  - job: job1
+    displayName: mission to storage
+    steps:
       - task: azurefilecopy@6
         displayName: 'check'
         inputs:
