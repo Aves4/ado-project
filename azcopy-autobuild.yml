@@ -2,7 +2,9 @@ trigger:
 - feature-1
 
 pool:
-  ag-pool-sh
+  name: ag-pool-sh
+  demands:
+  - Agent.Name -equals DESKTOP-I82EDP2
 
 stages:
 - stage: devenv
