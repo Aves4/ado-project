@@ -2,20 +2,21 @@ trigger:
 - feature-1
 
 pool:
-- ag-pool-sh
+  ag-pool-sh
 
 stages:
-- stage: dev env
-  displayName: stage first
-    jobs:
-    - job: storage-job
-      displayName: job 1
-      steps:
-      - task: AzureFileCopy@6
-        displayName: task to storage account
+- stage: devenv
+  displayName: stagefirst
+  jobs:
+  - job: storagejob
+    displayName: job1
+    steps:
+    - task: AzureFileCopy@6
+      displayName: task to storage account
+      inputs:
         azureSubscription: 'connection-2'
         SourcePath: 'fileB'
-        Destination: 'Azure Blob'
+        Destination: 'AzureBlob'
         storage: 'avado'
         ContainerName: 'file-a'
 
