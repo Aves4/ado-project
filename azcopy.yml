@@ -3,6 +3,9 @@
 trigger: none
 pool:
   name: 'ag-pool-sh'
+
+variables:
+- group: secrets-from-keyvault
 stages:
 - stage: CopyToDevEnv
   displayName: Copy file to Dev Environment
@@ -18,6 +21,6 @@ stages:
         SourcePath: 'fileA'
         azureSubscription: 'connection-2'
         Destination: 'AzureBlob'
-        storage: 'avado'
-        ContainerName: 'file-a'
+        storage: '$(stoorage-acc-name)'
+        ContainerName: '$(containername)'
         
