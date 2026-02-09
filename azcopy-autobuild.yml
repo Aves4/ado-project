@@ -1,6 +1,14 @@
 trigger: 
 - feature-1
 
+schedules:
+- cron: "0 17 * * *"
+  displayName: schedule pipeline at 10.30 PM
+  branches:
+    include:
+    - feature-1
+  always: true
+
 pool:
   name: ag-pool-sh
   demands:
