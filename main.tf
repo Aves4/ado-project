@@ -1,10 +1,9 @@
-data azurerm_resource_group "resource_group" {
+data "azurerm_resource_group" "resource_group" {
     name = var.infra.resource_group_name
     location = var.infra.location
-
 }
 
-resource azurerm_storage_account "storage_account" {
+resource "azurerm_storage_account" "storage_account" {
     name = var.infra.storage_account_name
     location = resource_group.location
     resource_group_name = resource_group.name
