@@ -2,7 +2,7 @@ trigger:
 - feature-1
 
 schedules:
-- cron: "0 17 * * *"
+- cron: "46 6 * * *"
   displayName: schedule pipeline at 10.30 PM
   branches:
     include:
