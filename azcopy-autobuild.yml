@@ -6,6 +6,9 @@ pool:
   demands:
   - Agent.Name -equals DESKTOP-I82EDP2
 
+variables:
+- group: storage-acc-containername
+
 stages:
 - stage: devenv
   displayName: stagefirst
