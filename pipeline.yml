@@ -5,23 +5,23 @@ pool:
 
 variables:
    terraformVersion: '1.6.6'
-   azureServiceConnection: 'SC-batch12'
-   backendResourceGroup: 'rk-batch12'
-   backendStorageAccount: 'rkstoragebatch12'
-   backendContainer: 'batch12container'
+   azureServiceConnection: 'connection-2'
+   backendResourceGroup: 'A-rg2'
+   backendStorageAccount: 'avado'
+   backendContainer: 'file-a'
    backendKey: 'storage-infra.tfstate'
 
 
 stages:
-  - stage: Terraform_init
-    displayName: terraform init
-    jobs:
-    - jobs: init
+- stage: Terraform_init
+  displayName: terraform init
+  jobs:
+    - job: init
       steps:
       - task: TerraformInstaller@1
         displayName: Install Terraform
         inputs:
-          terrafromVersion = $(terraformVersion)
+          terraformVersion: $(terraformVersion)
       
       - task: TerraformTaskV4@4
         displayName: Terraform init 
@@ -30,11 +30,78 @@ stages:
           command: 'init'
           backendServiceArm: $(azureServiceConnection) 
           backendAzureRmResourceGroupName: $(backendResourceGroup)
-          backendAzureStorageAccountName: $(backendStorageAccount)
+          backendAzureRmStorageAccountName: $(backendStorageAccount)
+          backendAzureRmContainerName: $(backendContainer)
+          backendAzureRmKey: $(backendKey)
+          commandOptions: '-reconfigure'
+  
+- stage: Terraform_plan
+  displayName: Terraform Plan
+  dependsOn: Terraform_init
+  jobs:
+    - job: Plan
+      steps:
+      - task: TerraformInstaller@1
+        displayName: Install Terraform
+        inputs:
+         terraformVersion: $(terraformVersion)
+      
+      # REQUIRED: init again
+      - task: TerraformTaskV4@4
+        displayName: Terraform init 
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          backendServiceArm: $(azureServiceConnection) 
+          backendAzureRmResourceGroupName: $(backendResourceGroup)
+          backendAzureRmStorageAccountName: $(backendStorageAccount)
           backendAzureRmContainerName: $(backendContainer)
           backendAzureRmKey: $(backendKey)
           commandOptions: '-reconfigure'
 
+      - task: TerraformTaskV4@4
+        displayName: Terraform Plan
+        inputs:
+          provider: 'azurerm'
+          command: 'plan'
+          environmentServiceNameAzureRM: $(azureServiceConnection) 
 
+- stage: Terraform_Apply
+  displayName: Terraform Apply
+  dependsOn: Terraform_plan
+  jobs:
+    - deployment: Apply
+      environment: tf-apply-deploy
+      strategy: 
+        runOnce:
+          deploy:
+            steps:
+            - task: TerraformInstaller@1
+              displayName: Install Terraform
+              inputs:
+                terraformVersion: $(terraformVersion)
+              
+              # REQUIRED: init again
+            - task: TerraformTaskV4@4
+              displayName: Terraform init 
+              inputs:
+                  provider: 'azurerm'
+                  command: 'init'
+                  backendServiceArm: $(azureServiceConnection) 
+                  backendAzureRmResourceGroupName: $(backendResourceGroup)
+                  backendAzureRmStorageAccountName: $(backendStorageAccount)
+                  backendAzureRmContainerName: $(backendContainer)
+                  backendAzureRmKey: $(backendKey)
+                  commandOptions: '-reconfigure'
+
+            - task: TerraformTaskV4@4
+              displayName: Terraform Apply
+              inputs:
+                provider: 'azurerm'
+                command: 'apply'
+                environmentServiceNameAzureRM: $(azureServiceConnection)
+                commandOptions: '-auto-approve'
+       
+      
 
 
