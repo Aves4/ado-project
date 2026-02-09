@@ -6,6 +6,10 @@ pool:
   demands:
   - Agent.Name -equals DESKTOP-I82EDP2
 
+variables:
+  storage-account-name: 'avado'
+  container-name: 'file-a'
+
 stages:
 - stage: devenv
   displayName: stagefirst
@@ -19,7 +23,7 @@ stages:
         azureSubscription: 'connection-2'
         SourcePath: 'fileB'
         Destination: 'AzureBlob'
-        storage: 'avado'
-        ContainerName: 'file-a'
+        storage: $(storage-account-name)
+        ContainerName: $(container-name)
 
         
