@@ -1,6 +1,5 @@
 data "azurerm_resource_group" "resource_group" {
     name = var.infra.resource_group_name
-    location = var.infra.location
 }
 
 resource "azurerm_storage_account" "storage_account" {
