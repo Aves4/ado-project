@@ -71,7 +71,7 @@ stages:
   dependsOn: Terraform_plan
   jobs:
     - deployment: Apply
-      environment: tf-apply-deploy
+      environment: approval-for-deploy-Tf
       strategy: 
         runOnce:
           deploy:
