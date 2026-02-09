@@ -1,0 +1,40 @@
+trigger: none 
+
+pool:
+  name: ag-pool-sh
+
+variables:
+   terraformVersion: '1.6.6'
+   azureServiceConnection: 'SC-batch12'
+   backendResourceGroup: 'rk-batch12'
+   backendStorageAccount: 'rkstoragebatch12'
+   backendContainer: 'batch12container'
+   backendKey: 'storage-infra.tfstate'
+
+
+stages:
+  - stage: Terraform_init
+    displayName: terraform init
+    jobs:
+    - jobs: init
+      steps:
+      - task: TerraformInstaller@1
+        displayName: Install Terraform
+        inputs:
+          terrafromVersion = $(terraformVersion)
+      
+      - task: TerraformTaskV4@4
+        displayName: Terraform init 
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          backendServiceArm: $(azureServiceConnection) 
+          backendAzureRmResourceGroupName: $(backendResourceGroup)
+          backendAzureStorageAccountName: $(backendStorageAccount)
+          backendAzureRmContainerName: $(backendContainer)
+          backendAzureRmKey: $(backendKey)
+          commandOptions: '-reconfigure'
+
+
+
+
