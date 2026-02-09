@@ -1,5 +1,5 @@
 infra = {
-     resource_group_name = "A-rg2"
+      resource_group_name = "A-rg2"
       location = "Central India"
       storage_account_name = "avado2"
       account_tier = "Standard"
