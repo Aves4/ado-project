@@ -1,5 +1,7 @@
 trigger: 
-  - feature-artifact-main
+  branches:
+    include:
+      - feature-artifact-main
 
 pr:
   branches:
