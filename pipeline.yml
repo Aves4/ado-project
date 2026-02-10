@@ -1,4 +1,8 @@
-trigger: none
+trigger: 
+  - feature-artifact-main
+
+pr:
+  - feature-artifact-main
 
 pool:
   name: 'ag-pool-sh'
