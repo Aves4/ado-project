@@ -2,8 +2,10 @@ trigger:
   - feature-artifact-main
 
 pr:
-  - feature-artifact-main
-
+  branches:
+    include:
+      - feature-artifact-main
+      
 pool:
   name: 'ag-pool-sh'
   
